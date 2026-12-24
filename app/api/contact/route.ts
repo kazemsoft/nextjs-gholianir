@@ -23,9 +23,10 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
-function validateEmail(email: string): boolean {
+function validateContact(contact: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+  const telegramRegex = /^@?[a-z][a-z0-9_]{3,31}$/i;
+  return emailRegex.test(contact) || telegramRegex.test(contact);
 }
 
 function sanitizeInput(input: string): string {
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { name, email, message } = await request.json();
+  const { name, email, message, slot } = await request.json();
 
   if (!name || !email || !message) {
     return NextResponse.json(
@@ -54,9 +55,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (!validateEmail(email)) {
+  if (!validateContact(String(email).trim())) {
     return NextResponse.json(
-      { error: 'Invalid email address' },
+      { error: 'Enter an email address or a Telegram username' },
       { status: 400 }
     );
   }
@@ -64,6 +65,7 @@ export async function POST(request: NextRequest) {
   const sanitizedName = sanitizeInput(name);
   const sanitizedEmail = sanitizeInput(email);
   const sanitizedMessage = sanitizeInput(message);
+  const sanitizedSlot = typeof slot === 'string' ? sanitizeInput(slot).slice(0, 100) : '';
 
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -77,7 +79,7 @@ export async function POST(request: NextRequest) {
   }
 
   const telegramMessage = `New Contact: ${sanitizedName}
-Email: ${sanitizedEmail}
+Email or Telegram: ${sanitizedEmail}${sanitizedSlot ? `\nCall requested: ${sanitizedSlot}` : ''}
 Message: ${sanitizedMessage}`;
 
   try {

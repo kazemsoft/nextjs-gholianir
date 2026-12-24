@@ -1,60 +1,89 @@
 'use client';
 
 import React, { useState } from 'react';
-import { generateResumePDF } from '../utils/generateResumePDF';
+import Image from 'next/image';
+
+const VIEWS = [
+  {
+    label: 'I build',
+    title: 'I build web products and AI tools',
+    text: 'Full-stack developer in Tehran, working remotely with teams in Iran, Dubai and Canada.',
+    link: 'See the work',
+    href: '#work',
+  },
+  {
+    label: 'I teach',
+    title: 'I teach people to build with AI',
+    text: 'Web development and practical AI, for one person or a whole team, on a project you care about.',
+    link: 'Ask about lessons',
+    href: '#book',
+  },
+  {
+    label: 'I share',
+    title: 'I give a lot of it away',
+    text: 'Free tools you can use right now, plus a free first call for anyone who is stuck.',
+    link: 'Open the free library',
+    href: '#free',
+  },
+];
+
+const LENS = 'relative aspect-square w-[min(100%,560px)] rounded-full border-[16px] border-ink sm:border-[20px]';
 
 const Hero: React.FC = () => {
-  const [isGenerating, setIsGenerating] = useState(false);
-
-  const handleDownloadResume = async () => {
-    try {
-      setIsGenerating(true);
-      await generateResumePDF();
-    } catch (error) {
-      console.error('Failed to generate resume:', error);
-      alert('Failed to generate resume. Please try again.');
-    } finally {
-      setIsGenerating(false);
-    }
-  };
+  const [active, setActive] = useState(0);
+  const view = VIEWS[active];
 
   return (
-    <section id="hero" className="py-12 md:py-20 scroll-mt-28">
-      <h1 className="text-4xl md:text-6xl font-black mb-4 tracking-tight leading-tight">
-        M.K. Qoliyan
-      </h1>
-      <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8">
-        Code meets innovation
-      </h2>
+    <div className="wrap mt-8 md:mt-11">
+      <div className="flex flex-wrap items-center justify-center gap-5 xl:flex-nowrap xl:gap-0">
+        <div className={`${LENS} flex flex-col items-center justify-center bg-white p-[5%] text-center text-ink`}>
+          <h1 className="max-w-[8.6em] text-balance font-display text-[clamp(25px,6.4vw,54px)] font-black leading-[1.06] tracking-[-0.02em]">
+            {view.title}
+          </h1>
+          <p className="mt-[clamp(8px,2vw,18px)] max-w-[21em] text-balance text-[clamp(14px,3.6vw,19px)] leading-[1.45]">
+            {view.text}
+          </p>
+          <a
+            href={view.href}
+            className="mt-[clamp(2px,1.5vw,14px)] flex min-h-11 items-center font-bold text-suit underline underline-offset-4 hover:text-ink"
+          >
+            {view.link}
+          </a>
+        </div>
 
-      <div className="text-gray-600 text-lg leading-relaxed max-w-2xl mb-10 space-y-4">
-        <p>
-          With two decades of hands-on experience, I transform complex business challenges into elegant
-          technical solutions. From architecting AI-powered platforms at Sharif University to leading
-          development teams across continents, I bring both strategic vision and tactical execution to
-          every project.
-        </p>
-        <p>
-          My expertise spans the full stack—React, Next.js, Node.js, and modern cloud architectures—but
-          what truly sets me apart is my ability to bridge the gap between cutting-edge technology and
-          real-world business value. Whether it's a lean MVP or an enterprise-scale platform, I deliver
-          solutions that perform, scale, and endure.
-        </p>
+        <svg className="relative -mx-2.5 -mt-[120px] hidden shrink-0 xl:block" width="92" height="90" viewBox="0 0 92 90" aria-hidden="true">
+          <path d="M4 66C18 14 74 14 88 66" fill="none" stroke="#10131c" strokeWidth="20" />
+        </svg>
+
+        <div className={`${LENS} overflow-hidden bg-tint`}>
+          <Image
+            src="/portraite.jpg"
+            alt="M.K. Qoliyan in a blue suit and round black glasses, arms crossed, in an office"
+            width={896}
+            height={1200}
+            priority
+            sizes="(max-width: 600px) 130vw, 730px"
+            className="absolute left-[-40%] top-[-10%] w-[140%] max-w-none"
+          />
+        </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4">
-        <button
-          onClick={handleDownloadResume}
-          disabled={isGenerating}
-          className="bg-black text-white px-10 py-4 font-bold text-sm uppercase tracking-wider hover:bg-gray-800 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {isGenerating ? 'Generating...' : 'Download Resume'}
-        </button>
-        <a href="#contact" className="border-2 border-black text-black px-10 py-4 font-bold text-sm uppercase tracking-wider hover:bg-black hover:text-white transition-all text-center">
-          Contact Me
-        </a>
+      <div role="group" aria-label="What I do" className="mt-9 flex flex-wrap justify-center gap-2 sm:gap-3">
+        {VIEWS.map((item, index) => (
+          <button
+            key={item.label}
+            type="button"
+            aria-pressed={index === active}
+            onClick={() => setActive(index)}
+            className={`min-h-[52px] rounded-full border-2 border-white px-5 font-bold transition-colors sm:px-7 ${
+              index === active ? 'bg-white text-ink' : 'text-white hover:bg-suit-dark'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
-    </section>
+    </div>
   );
 };
 

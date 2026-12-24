@@ -1,108 +1,108 @@
 'use client';
 
-import React, { useState } from "react";
-import { EXPERIENCE_DATA } from "../generated-experiences";
-import { MapPin, Calendar, Gem } from "lucide-react";
+import React, { useState } from 'react';
+import { EXPERIENCE_DATA } from '../generated-experiences';
+import { EDUCATION_DATA } from '../constants';
+import { parsePeriod } from '../utils/period';
+import ResumeButton from './ResumeButton';
 
-const Experience: React.FC = () => {
-  const [expandedSkills, setExpandedSkills] = useState<{
-    [key: string]: boolean;
-  }>({});
+const FIRST_YEAR = 2022;
+const ROW = 'grid gap-x-5 gap-y-1.5 px-3 text-left md:grid-cols-[220px_minmax(0,1fr)]';
 
-  const toggleSkills = (id: string) => {
-    setExpandedSkills((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+interface ExperienceProps {
+  today: string; // ISO date, set on the server so both renders agree
+}
+
+const Experience: React.FC<ExperienceProps> = ({ today }) => {
+  const now = new Date(today);
+  const years = Array.from({ length: now.getUTCFullYear() - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
+  const totalMonths = years.length * 12;
+
+  const jobs = EXPERIENCE_DATA.map((job) => ({ job, period: parsePeriod(job.date, now) })).filter(
+    ({ period }) => period.end > FIRST_YEAR * 12
+  );
+  const [openId, setOpenId] = useState<string | null>(jobs[0]?.job.id ?? null);
 
   return (
-    <section
-      id="experience"
-      className="py-16 border-t border-gray-100 scroll-mt-28"
-    >
-      <h3 className="text-3xl font-black mb-12">My Experiences</h3>
+    <section id="experience" className="band">
+      <div className="wrap">
+        <h2 className="section-title mb-3">Where I’ve worked since {FIRST_YEAR}</h2>
+        <p className="mb-9 max-w-[44em]">
+          Choose a job to read what I did there. Before these came freelance work from 2006 to 2018, with more than 50
+          websites for small businesses and startups.
+        </p>
 
-      <div className="relative border-l-2 border-gray-200 ml-4 md:ml-6 space-y-16">
-        {EXPERIENCE_DATA.map((item) => {
-          const isExpanded = expandedSkills[item.id] || false;
-          const displayedSkills = isExpanded
-            ? item.skills
-            : item.skills.slice(0, 2);
-          const remainingCount = item.skills.length - 2;
+        <div className={`${ROW} text-[15px] font-medium`} aria-hidden="true">
+          <span className="hidden md:block" />
+          <div className="grid" style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))` }}>
+            {years.map((year) => (
+              <span key={year}>{year}</span>
+            ))}
+          </div>
+        </div>
+
+        {jobs.map(({ job, period }) => {
+          const isOpen = job.id === openId;
+          const start = Math.max(period.start - FIRST_YEAR * 12, 0);
+          const end = Math.min(period.end - FIRST_YEAR * 12, totalMonths);
 
           return (
-            <div key={item.id} className="relative pl-10 md:pl-16 group">
-              {/* Timeline Dot/Icon */}
-              <div className="absolute -left-[17px] md:-left-[21px] top-0 bg-white p-1 md:p-1.5 border-2 border-gray-200 rounded-full transition-transform duration-300 group-hover:scale-150">
-                {/* Using local image or fallback */}
-                <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-gray-50 flex items-center justify-center overflow-hidden">
-                  <img
-                    src={
-                      item.image
-                        ? `/images/experiences/${item.image}`
-                        : `https://picsum.photos/seed/${item.company}/100/100`
-                    }
-                    alt={item.company}
-                    className="w-full h-full object-cover grayscale opacity-80 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+            <div key={job.id} className="border-t border-[#b9c0d4]">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`job-${job.id}`}
+                onClick={() => setOpenId(isOpen ? null : job.id)}
+                className={`${ROW} w-full items-center py-3.5 hover:bg-tint`}
+              >
+                <span>
+                  <strong className="block font-display text-[19px] font-extrabold leading-tight">{job.company}</strong>
+                  <span className="text-[15px]">{job.role}</span>
+                </span>
+                <span className="relative block h-[26px]">
+                  <span
+                    className={`absolute inset-y-0 rounded-full ${period.current ? 'bg-suit' : 'bg-periwinkle'}`}
+                    style={{
+                      left: `${(start / totalMonths) * 100}%`,
+                      width: `${((end - start) / totalMonths) * 100}%`,
+                    }}
                   />
+                </span>
+              </button>
+              {isOpen && (
+                <div id={`job-${job.id}`} className={`${ROW} pb-7 pt-1`}>
+                  <p className="text-[15px] font-medium">
+                    {job.date}
+                    <br />
+                    {job.location}
+                    <br />
+                    {job.type}
+                  </p>
+                  <div className="max-w-[46em]">
+                    <ul className="list-disc space-y-1.5 pl-5">
+                      {job.description.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 text-[15px] font-medium text-suit">{job.skills.join(', ')}</p>
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-2">
-                <h4 className="text-xl md:text-2xl font-bold">{item.role}</h4>
-              </div>
-
-              <div className="mb-4">
-                <div className="flex flex-wrap items-center gap-x-2 text-sm md:text-base font-medium text-gray-800 mb-1">
-                  <span>{item.company}</span>
-                  <span className="w-1 h-1 bg-gray-400 rounded-full"></span>
-                  <span className="text-gray-500">{item.type}</span>
-                </div>
-
-                <div className="flex flex-wrap gap-x-4 text-xs md:text-sm text-gray-500 font-medium uppercase tracking-wide">
-                  <span className="flex items-center gap-1">
-                    <Calendar size={14} /> {item.date}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin size={14} /> {item.location}
-                  </span>
-                </div>
-              </div>
-
-              <div className="text-gray-600 mb-6 leading-relaxed">
-                <ul className="list-none space-y-2">
-                  {item.description.map((desc, idx) => (
-                    <li
-                      key={idx}
-                      className="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-black font-normal"
-                    >
-                      {desc}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex items-center gap-2 text-sm font-bold text-gray-800 flex-wrap">
-                <Gem size={16} className="text-black flex-shrink-0" />
-                <span>{displayedSkills.join(", ")}</span>
-                {remainingCount > 0 && !isExpanded && (
-                  <button
-                    onClick={() => toggleSkills(item.id)}
-                    className="text-black underline hover:no-underline font-bold"
-                  >
-                    +{remainingCount} more
-                  </button>
-                )}
-                {isExpanded && item.skills.length > 2 && (
-                  <button
-                    onClick={() => toggleSkills(item.id)}
-                    className="text-black underline hover:no-underline font-bold"
-                  >
-                    show less
-                  </button>
-                )}
-              </div>
+              )}
             </div>
           );
         })}
+
+        <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[#b9c0d4] px-3 pt-7">
+          <div>
+            <h3 className="font-bold">Education</h3>
+            {EDUCATION_DATA.map((item) => (
+              <p key={item.degree}>
+                {item.degree}, {item.university}
+              </p>
+            ))}
+          </div>
+          <ResumeButton />
+        </div>
       </div>
     </section>
   );

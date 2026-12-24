@@ -8,23 +8,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: '#000000',
-        secondary: '#333333',
-        graytext: '#666666',
+        ink: '#10131c',
+        suit: { DEFAULT: '#2340b8', dark: '#182c80' },
+        tint: '#dfe6ff',
+        periwinkle: '#8ea2ea',
+        peach: { DEFAULT: '#ffc49b', light: '#ffd9bf' },
+        copper: { DEFAULT: '#f29b63', dark: '#d97d42' },
       },
       fontFamily: {
-        sans: [
-          'Inter',
-          'ui-sans-serif',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Segoe UI',
-          'Roboto',
-          'Helvetica Neue',
-          'Arial',
-          'sans-serif',
-        ],
+        sans: ['var(--font-text)', 'var(--font-persian)', 'Segoe UI', 'Tahoma', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-persian)', 'Segoe UI', 'sans-serif'],
       },
     },
   },

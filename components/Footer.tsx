@@ -1,35 +1,32 @@
 import React from 'react';
-import { Glasses, Send, Instagram, Linkedin } from 'lucide-react';
+import { SOCIAL_LINKS } from '../constants';
+import Logo from './Logo';
 
-const Footer: React.FC = () => {
-  return (
-    <footer className="py-10 border-t border-gray-200 mt-10">
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex items-center gap-3">
-          <Glasses className="w-6 h-6" />
-          <span className="font-bold text-xl">M.K. Qoliyan</span>
-        </div>
+const LINKS = [
+  { name: 'Telegram', href: SOCIAL_LINKS.telegram },
+  { name: 'Instagram', href: SOCIAL_LINKS.instagram },
+  { name: 'LinkedIn', href: SOCIAL_LINKS.linkedin },
+];
 
-        <div className="flex items-center gap-4">
-            <a href="https://t.me/MKQoliyan" target="_blank" rel="noopener noreferrer" className="p-2 bg-black text-white rounded-full hover:bg-gray-800 transition-colors">
-                <Send size={18} className="-ml-0.5 mt-0.5" />
-            </a>
-            <a href="https://www.instagram.com/m.k.qoliyan/" target="_blank" rel="noopener noreferrer" className="p-2 border border-black text-black rounded-full hover:bg-black hover:text-white transition-colors">
-                <Instagram size={18} />
-            </a>
-            <a href="https://www.linkedin.com/in/qoliyan/" target="_blank" rel="noopener noreferrer" className="p-2 border border-black text-black rounded-full hover:bg-black hover:text-white transition-colors">
-                <Linkedin size={18} />
-            </a>
-        </div>
+const Footer: React.FC = () => (
+  <footer className="bg-suit px-[max(5vw,16px)] pb-10 text-white">
+    <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t-2 border-periwinkle pt-6">
+      <Logo />
+      <div className="flex flex-wrap gap-x-7 gap-y-1">
+        {LINKS.map((link) => (
+          <a
+            key={link.name}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-11 items-center underline underline-offset-4 hover:text-peach"
+          >
+            {link.name}
+          </a>
+        ))}
       </div>
-
-      <div className="flex flex-col sm:flex-row gap-6 mt-8 font-bold text-sm">
-        <a href="#" className="hover:underline">My Free Tools</a>
-        <a href="#" className="hover:underline">My Blog</a>
-        <a href="#" className="hover:underline">My Free Tutorials</a>
-      </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;
