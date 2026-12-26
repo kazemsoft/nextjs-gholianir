@@ -1,25 +1,27 @@
 'use client';
 
 import React, { useState } from 'react';
+import { LangProps, TEXT } from '../i18n';
 import { cleanPersianText } from '../utils/persianText';
 
 const SAMPLE =
   'سلام ، اين يك متن نمونه است كه از يك فايل قديمي كپي شده . كتاب ها را مي خوانم و 25 نكته را يادداشت مي كنم .';
 
-const PersianTextTool: React.FC = () => {
+const PersianTextTool: React.FC<LangProps> = ({ lang }) => {
+  const t = TEXT[lang].textTool;
   const [text, setText] = useState(SAMPLE);
   const [persianDigits, setPersianDigits] = useState(true);
-  const [copyLabel, setCopyLabel] = useState('Copy cleaned text');
+  const [copyLabel, setCopyLabel] = useState(t.copy);
   const cleaned = cleanPersianText(text, { persianDigits });
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(cleaned);
-      setCopyLabel('Copied');
+      setCopyLabel(t.copied);
     } catch {
-      setCopyLabel('Select the text to copy it');
+      setCopyLabel(t.copyFailed);
     }
-    setTimeout(() => setCopyLabel('Copy cleaned text'), 2500);
+    setTimeout(() => setCopyLabel(t.copy), 2500);
   };
 
   return (
@@ -27,7 +29,7 @@ const PersianTextTool: React.FC = () => {
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
           <label htmlFor="raw-text" className="mb-2 block font-bold">
-            Your text
+            {t.raw}
           </label>
           <textarea
             id="raw-text"
@@ -41,7 +43,7 @@ const PersianTextTool: React.FC = () => {
         </div>
         <div>
           <label htmlFor="clean-text" className="mb-2 block font-bold">
-            Cleaned
+            {t.cleaned}
           </label>
           <textarea
             id="clean-text"
@@ -62,7 +64,7 @@ const PersianTextTool: React.FC = () => {
             onChange={(event) => setPersianDigits(event.target.checked)}
             className="h-6 w-6 accent-suit"
           />
-          Use Persian digits
+          {t.digits}
         </label>
         <button type="button" onClick={copy} className="min-h-[52px] rounded-full bg-ink px-7 font-bold text-white hover:bg-suit">
           {copyLabel}

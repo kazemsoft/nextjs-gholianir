@@ -3,12 +3,20 @@
     "kind": "tool",
     "title": "Persian text cleaner",
     "description": "Fixes Arabic letters, digits and half-spaces",
-    "link": "/tools/persian-text"
+    "link": "/tools/persian-text",
+    "fa": {
+      "title": "ویرایشگر متن فارسی",
+      "description": "اصلاح حروف عربی، رقم‌ها و نیم‌فاصله‌ها"
+    }
   },
   {
     "kind": "tool",
     "title": "Jalali date converter",
     "description": "Persian and Gregorian dates, both ways",
-    "link": "/tools/jalali-date"
+    "link": "/tools/jalali-date",
+    "fa": {
+      "title": "تبدیل تاریخ شمسی و میلادی",
+      "description": "شمسی به میلادی و میلادی به شمسی"
+    }
   }
 ]

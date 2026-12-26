@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { digits, LangProps, TEXT } from '../i18n';
 import { CalendarDate, fromJalali, JALALI_MONTHS, toJalali } from '../utils/jalali';
 
 const MIN_YEAR = 1200;
@@ -19,9 +20,12 @@ const persianDate = (date: Date) => {
   const parts = persianFormat.formatToParts(date);
   return ['weekday', 'day', 'month', 'year'].map((type) => parts.find((part) => part.type === type)?.value).join(' ');
 };
+const gregorianInPersian = new Intl.DateTimeFormat('fa-IR-u-ca-gregory', { dateStyle: 'long', timeZone: 'UTC' });
 const isoDay = (date: Date) => date.toISOString().slice(0, 10);
 
-const JalaliDateTool: React.FC = () => {
+const JalaliDateTool: React.FC<LangProps> = ({ lang }) => {
+  const t = TEXT[lang].dateTool;
+  const months = JALALI_MONTHS[lang];
   const [gregorian, setGregorian] = useState('');
   const [jalali, setJalali] = useState<CalendarDate | null>(null);
 
@@ -54,11 +58,11 @@ const JalaliDateTool: React.FC = () => {
     <>
       <div className="grid gap-6 lg:grid-cols-2">
         <fieldset className="rounded-[36px] bg-white p-6 sm:p-9">
-          <legend className="float-left mb-4 w-full font-display text-[25px] font-extrabold">Persian</legend>
+          <legend className="float-left mb-4 w-full font-display text-[25px] font-extrabold">{t.persian}</legend>
           <div className="clear-both grid grid-cols-[1fr_2fr_1.3fr] gap-3">
             <div>
               <label htmlFor="jalali-day" className="mb-1.5 block font-bold">
-                Day
+                {t.day}
               </label>
               <select
                 id="jalali-day"
@@ -67,13 +71,15 @@ const JalaliDateTool: React.FC = () => {
                 className="field px-2"
               >
                 {Array.from({ length: 31 }, (_, i) => (
-                  <option key={i}>{i + 1}</option>
+                  <option key={i} value={i + 1}>
+                    {digits(i + 1, lang)}
+                  </option>
                 ))}
               </select>
             </div>
             <div>
               <label htmlFor="jalali-month" className="mb-1.5 block font-bold">
-                Month
+                {t.month}
               </label>
               <select
                 id="jalali-month"
@@ -81,7 +87,7 @@ const JalaliDateTool: React.FC = () => {
                 onChange={(event) => showJalali({ ...jalali, month: Number(event.target.value) })}
                 className="field px-2"
               >
-                {JALALI_MONTHS.map((name, i) => (
+                {months.map((name, i) => (
                   <option key={name} value={i + 1}>
                     {name}
                   </option>
@@ -90,7 +96,7 @@ const JalaliDateTool: React.FC = () => {
             </div>
             <div>
               <label htmlFor="jalali-year" className="mb-1.5 block font-bold">
-                Year
+                {t.year}
               </label>
               <input
                 id="jalali-year"
@@ -106,10 +112,10 @@ const JalaliDateTool: React.FC = () => {
         </fieldset>
 
         <fieldset className="rounded-[36px] bg-white p-6 sm:p-9">
-          <legend className="float-left mb-4 w-full font-display text-[25px] font-extrabold">Gregorian</legend>
+          <legend className="float-left mb-4 w-full font-display text-[25px] font-extrabold">{t.gregorian}</legend>
           <div className="clear-both">
             <label htmlFor="gregorian-date" className="mb-1.5 block font-bold">
-              Date
+              {t.date}
             </label>
             <input
               id="gregorian-date"
@@ -128,16 +134,16 @@ const JalaliDateTool: React.FC = () => {
         {result ? (
           <>
             <p className="font-display text-[clamp(26px,4vw,42px)] font-black leading-tight">
-              {jalali.day} {JALALI_MONTHS[jalali.month - 1]} {jalali.year} is a {weekday.format(result)}
+              {lang === 'fa'
+                ? persianDate(result)
+                : `${jalali.day} ${months[jalali.month - 1]} ${jalali.year} is a ${weekday.format(result)}`}
             </p>
-            <p dir="rtl" lang="fa" className="mt-2 text-left text-xl">
-              {persianDate(result)}
+            <p dir="rtl" lang="fa" className="mt-2 text-xl ltr:text-left">
+              {lang === 'fa' ? gregorianInPersian.format(result) : persianDate(result)}
             </p>
           </>
         ) : (
-          <p className="text-xl font-bold">
-            That date isn’t in the Persian calendar. Use a year from {MIN_YEAR} to {MAX_YEAR}, and a day the month has.
-          </p>
+          <p className="text-xl font-bold">{t.outOfRange}</p>
         )}
       </div>
     </>

@@ -1,18 +1,34 @@
 [
   {
     "question": "Have you worked with AI in production?",
-    "answer": "Yes. I built an AI platform for research automation at Sharif University with Dify and n8n, and I work on Behinto, a healthcare app with an AI chat."
+    "answer": "Yes. I built an AI platform for research automation at Sharif University with Dify and n8n, and I work on Behinto, a healthcare app with an AI chat.",
+    "fa": {
+      "question": "با هوش مصنوعی در محصول واقعی کار کرده‌اید؟",
+      "answer": "بله. در دانشگاه شریف یک پلتفرم هوش مصنوعی برای خودکارسازی پژوهش با Dify و n8n ساختم، و روی Behinto کار می‌کنم؛ یک اپلیکیشن سلامت با گفت‌وگوی هوش مصنوعی."
+    }
   },
   {
     "question": "Can you lead my team?",
-    "answer": "I’ve been team lead at Bluewaves, Footab and SternX. At Bluewaves the team had five engineers, and I set up code review and the release pipeline."
+    "answer": "I’ve been team lead at Bluewaves, Footab and SternX. At Bluewaves the team had five engineers, and I set up code review and the release pipeline.",
+    "fa": {
+      "question": "می‌توانید تیم من را رهبری کنید؟",
+      "answer": "در Bluewaves، Footab و SternX سرپرست تیم بوده‌ام. تیم Bluewaves پنج مهندس داشت و من بازبینی کد و خط انتشار را راه انداختم."
+    }
   },
   {
     "question": "Do you build in Persian?",
-    "answer": "Yes. Behinto is designed in Persian first, right to left, and runs as an installable app that works offline."
+    "answer": "Yes. Behinto is designed in Persian first, right to left, and runs as an installable app that works offline.",
+    "fa": {
+      "question": "محصول فارسی هم می‌سازید؟",
+      "answer": "بله. Behinto از ابتدا به فارسی و راست‌به‌چپ طراحی شده، روی گوشی نصب می‌شود و آفلاین هم کار می‌کند."
+    }
   },
   {
     "question": "What does the first call cost?",
-    "answer": "Nothing. It’s a 20-minute call. Pick a day and time below and I’ll confirm it."
+    "answer": "Nothing. Leave your number below and I’ll call you.",
+    "fa": {
+      "question": "هزینه تماس اول چقدر است؟",
+      "answer": "رایگان است. شماره‌تان را پایین همین صفحه بگذارید تا تماس بگیرم."
+    }
   }
 ]

@@ -2,42 +2,20 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-
-const VIEWS = [
-  {
-    label: 'I build',
-    title: 'I build web products and AI tools',
-    text: 'Full-stack developer in Tehran, working remotely with teams in Iran, Dubai and Canada.',
-    link: 'See the work',
-    href: '#work',
-  },
-  {
-    label: 'I teach',
-    title: 'I teach people to build with AI',
-    text: 'Web development and practical AI, for one person or a whole team, on a project you care about.',
-    link: 'Ask about lessons',
-    href: '#book',
-  },
-  {
-    label: 'I share',
-    title: 'I give a lot of it away',
-    text: 'Free tools you can use right now, plus a free first call for anyone who is stuck.',
-    link: 'Open the free library',
-    href: '#free',
-  },
-];
+import { LangProps, TEXT } from '../i18n';
 
 const LENS = 'relative aspect-square w-[min(100%,560px)] rounded-full border-[16px] border-ink sm:border-[20px]';
 
-const Hero: React.FC = () => {
+const Hero: React.FC<LangProps> = ({ lang }) => {
+  const t = TEXT[lang].hero;
   const [active, setActive] = useState(0);
-  const view = VIEWS[active];
+  const view = t.views[active];
 
   return (
     <div className="wrap mt-8 md:mt-11">
       <div className="flex flex-wrap items-center justify-center gap-5 xl:flex-nowrap xl:gap-0">
         <div className={`${LENS} flex flex-col items-center justify-center bg-white p-[5%] text-center text-ink`}>
-          <h1 className="max-w-[8.6em] text-balance font-display text-[clamp(25px,6.4vw,54px)] font-black leading-[1.06] tracking-[-0.02em]">
+          <h1 className="max-w-[8.6em] text-balance font-display text-[clamp(25px,6.4vw,54px)] font-black leading-[1.06] tracking-[-0.02em] rtl:max-w-[10em] rtl:text-[clamp(22px,5.6vw,44px)]">
             {view.title}
           </h1>
           <p className="mt-[clamp(8px,2vw,18px)] max-w-[21em] text-balance text-[clamp(14px,3.6vw,19px)] leading-[1.45]">
@@ -58,7 +36,7 @@ const Hero: React.FC = () => {
         <div className={`${LENS} overflow-hidden bg-tint`}>
           <Image
             src="/portraite.jpg"
-            alt="M.K. Qoliyan in a blue suit and round black glasses, arms crossed, in an office"
+            alt={t.portrait}
             width={896}
             height={1200}
             priority
@@ -68,8 +46,8 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      <div role="group" aria-label="What I do" className="mt-9 flex flex-wrap justify-center gap-2 sm:gap-3">
-        {VIEWS.map((item, index) => (
+      <div role="group" aria-label={t.group} className="mt-9 flex flex-wrap justify-center gap-2 sm:gap-3">
+        {t.views.map((item, index) => (
           <button
             key={item.label}
             type="button"

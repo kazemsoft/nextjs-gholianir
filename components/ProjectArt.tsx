@@ -1,9 +1,13 @@
 import React from 'react';
+import { Lang, LangProps } from '../i18n';
 import { ProjectArt as ArtName } from '../types';
 
-const DRAWINGS: Record<ArtName, { label: string; art: React.ReactNode }> = {
+const DRAWINGS: Record<ArtName, { label: Record<Lang, string>; art: React.ReactNode }> = {
   cloud: {
-    label: 'Drawing of a cloud console with server rows and a usage chart',
+    label: {
+      en: 'Drawing of a cloud console with server rows and a usage chart',
+      fa: 'طرح کنسول ابری با ردیف سرورها و نمودار مصرف',
+    },
     art: (
       <>
         <rect width="300" height="300" fill="#2340b8" />
@@ -28,7 +32,10 @@ const DRAWINGS: Record<ArtName, { label: string; art: React.ReactNode }> = {
     ),
   },
   health: {
-    label: 'Drawing of a phone showing a heart rate line and a chat',
+    label: {
+      en: 'Drawing of a phone showing a heart rate line and a chat',
+      fa: 'طرح گوشی با خط ضربان قلب و گفت‌وگو',
+    },
     art: (
       <>
         <rect width="300" height="300" fill="#ffc49b" />
@@ -43,7 +50,10 @@ const DRAWINGS: Record<ArtName, { label: string; art: React.ReactNode }> = {
     ),
   },
   shield: {
-    label: 'Drawing of a shield above a week of screen time bars',
+    label: {
+      en: 'Drawing of a shield above a week of screen time bars',
+      fa: 'طرح سپر بالای نمودار یک هفته زمان استفاده از صفحه',
+    },
     art: (
       <>
         <rect width="300" height="300" fill="#ffffff" />
@@ -63,7 +73,10 @@ const DRAWINGS: Record<ArtName, { label: string; art: React.ReactNode }> = {
     ),
   },
   browser: {
-    label: 'Drawing of a company website in a browser window',
+    label: {
+      en: 'Drawing of a company website in a browser window',
+      fa: 'طرح وب‌سایت یک شرکت در پنجره مرورگر',
+    },
     art: (
       <>
         <rect width="300" height="300" fill="#8ea2ea" />
@@ -84,7 +97,10 @@ const DRAWINGS: Record<ArtName, { label: string; art: React.ReactNode }> = {
     ),
   },
   ship: {
-    label: 'Drawing of a cargo ship carrying containers',
+    label: {
+      en: 'Drawing of a cargo ship carrying containers',
+      fa: 'طرح کشتی باری با کانتینر',
+    },
     art: (
       <>
         <rect width="300" height="300" fill="#ffd9bf" />
@@ -107,11 +123,11 @@ const DRAWINGS: Record<ArtName, { label: string; art: React.ReactNode }> = {
 };
 
 /** A project drawing seen through one lens of the glasses. */
-const ProjectArt: React.FC<{ name: ArtName }> = ({ name }) => {
+const ProjectArt: React.FC<LangProps & { name: ArtName }> = ({ lang, name }) => {
   const { label, art } = DRAWINGS[name];
 
   return (
-    <svg viewBox="0 0 300 300" role="img" aria-label={label} className="block w-full">
+    <svg viewBox="0 0 300 300" role="img" aria-label={label[lang]} className="block w-full">
       <defs>
         <clipPath id={`lens-${name}`}>
           <circle cx="150" cy="150" r="138" />

@@ -11,6 +11,20 @@ This directory contains JSON files for managing your portfolio content.
 - **library.json** - Free tools, tutorials and articles
 - **answers.json** - Quick answers
 
+## Persian text
+
+Any item can have an `fa` object with the Persian version of its text fields. Anything left out shows in English:
+
+```json
+{
+  "question": "What does the first call cost?",
+  "answer": "Nothing.",
+  "fa": { "question": "هزینه تماس اول چقدر است؟", "answer": "رایگان است." }
+}
+```
+
+Keep `date` in English. The Persian site translates it.
+
 ## Structure
 
 ### experiences.json

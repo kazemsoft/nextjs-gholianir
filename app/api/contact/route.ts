@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { TEXT } from '../../../i18n';
 
 // Simple in-memory rate limiting (resets on function cold start)
 const submissionTracker: { [key: string]: number[] } = {};
@@ -29,6 +30,18 @@ function validateContact(contact: string): boolean {
   return emailRegex.test(contact) || telegramRegex.test(contact);
 }
 
+// Visitors may type Persian or Arabic digits.
+function normalizePhone(phone: string): string {
+  return phone
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+    .replace(/[\s().-]/g, '');
+}
+
+function validatePhone(phone: string): boolean {
+  return /^\+?[0-9]{7,15}$/.test(phone);
+}
+
 function sanitizeInput(input: string): string {
   return input.trim().slice(0, 1000);
 }
@@ -39,33 +52,43 @@ export async function POST(request: NextRequest) {
     request.headers.get('x-real-ip') ||
     'unknown';
 
+  const { kind, ...body } = await request.json();
+  const errors = TEXT[body.lang === 'fa' ? 'fa' : 'en'].errors;
+  const isCall = kind === 'call';
+  const name = sanitizeInput(String(body.name ?? ''));
+  const message = sanitizeInput(String(body.message ?? ''));
+  const contact = isCall
+    ? normalizePhone(sanitizeInput(String(body.phone ?? '')))
+    : sanitizeInput(String(body.email ?? ''));
+
+  if (!name || !contact || (!isCall && !message)) {
+    return NextResponse.json(
+      { error: isCall ? errors.callFields : errors.messageFields },
+      { status: 400 }
+    );
+  }
+
+  if (isCall && !validatePhone(contact)) {
+    return NextResponse.json(
+      { error: errors.phone },
+      { status: 400 }
+    );
+  }
+
+  if (!isCall && !validateContact(contact)) {
+    return NextResponse.json(
+      { error: errors.contact },
+      { status: 400 }
+    );
+  }
+
+  // Checked after validation so a mistyped number does not use up an attempt.
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: 'Too many submissions. Please try again later.' },
+      { error: errors.tooMany },
       { status: 429 }
     );
   }
-
-  const { name, email, message, slot } = await request.json();
-
-  if (!name || !email || !message) {
-    return NextResponse.json(
-      { error: 'All fields are required' },
-      { status: 400 }
-    );
-  }
-
-  if (!validateContact(String(email).trim())) {
-    return NextResponse.json(
-      { error: 'Enter an email address or a Telegram username' },
-      { status: 400 }
-    );
-  }
-
-  const sanitizedName = sanitizeInput(name);
-  const sanitizedEmail = sanitizeInput(email);
-  const sanitizedMessage = sanitizeInput(message);
-  const sanitizedSlot = typeof slot === 'string' ? sanitizeInput(slot).slice(0, 100) : '';
 
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -73,14 +96,17 @@ export async function POST(request: NextRequest) {
   if (!botToken || !chatId) {
     console.error('Missing Telegram environment variables');
     return NextResponse.json(
-      { error: 'Server configuration error' },
+      { error: errors.failed },
       { status: 500 }
     );
   }
 
-  const telegramMessage = `New Contact: ${sanitizedName}
-Email or Telegram: ${sanitizedEmail}${sanitizedSlot ? `\nCall requested: ${sanitizedSlot}` : ''}
-Message: ${sanitizedMessage}`;
+  const telegramMessage = isCall
+    ? `Call request: ${name}
+Phone: ${contact}${message ? `\nAbout: ${message}` : ''}`
+    : `New message: ${name}
+Email or Telegram: ${contact}
+Message: ${message}`;
 
   try {
     const response = await fetch(
@@ -108,7 +134,7 @@ Message: ${sanitizedMessage}`;
   } catch (error) {
     console.error('Error sending to Telegram:', error);
     return NextResponse.json(
-      { error: 'Failed to send message. Please try again.' },
+      { error: errors.failed },
       { status: 500 }
     );
   }

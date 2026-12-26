@@ -7,7 +7,10 @@
     "tags": [
       "Next.js"
     ],
-    "art": "cloud"
+    "art": "cloud",
+    "fa": {
+      "description": "کنسول مدیریت ابری با Next.js، متصل به یک API سفارشی‌شده Kubectl."
+    }
   },
   {
     "id": "5",
@@ -17,7 +20,10 @@
     "tags": [
       "React"
     ],
-    "art": "health"
+    "art": "health",
+    "fa": {
+      "description": "PWA همراه سلامت با اولویت فارسی (راست‌به‌چپ) و گفت‌وگوی هوش مصنوعی، ساخته‌شده با React، TypeScript و Vite."
+    }
   },
   {
     "id": "4",
@@ -27,7 +33,10 @@
     "tags": [
       "React"
     ],
-    "art": "shield"
+    "art": "shield",
+    "fa": {
+      "description": "داشبورد وب کنترل والدین، ساخته‌شده با React.js، Material UI و Zustand."
+    }
   },
   {
     "id": "1",
@@ -37,7 +46,10 @@
     "tags": [
       "Next.js"
     ],
-    "art": "browser"
+    "art": "browser",
+    "fa": {
+      "description": "وب‌سایت شرکتی با طراحی اختصاصی، ساخته‌شده با Next.js، Tailwind CSS و Shadcn UI."
+    }
   },
   {
     "id": "2",
@@ -47,6 +59,9 @@
     "tags": [
       "WordPress"
     ],
-    "art": "ship"
+    "art": "ship",
+    "fa": {
+      "description": "وب‌سایت شرکتی وردپرسی با المنتور برای یک شرکت چینی تأمین کالا."
+    }
   }
 ]

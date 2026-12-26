@@ -10,13 +10,11 @@ export const EDUCATION_DATA: EducationItem[] = [
   {
     degree: 'Associate’s Degree in Accounting',
     university: 'Islamic Azad University, Garmsar',
+    fa: { degree: 'کاردانی حسابداری', university: 'دانشگاه آزاد اسلامی، گرمسار' },
   },
   {
     degree: 'Bachelor’s Degree in Software Technology Engineering',
     university: 'Islamic Azad University, Garmsar',
+    fa: { degree: 'کارشناسی مهندسی فناوری نرم‌افزار', university: 'دانشگاه آزاد اسلامی، گرمسار' },
   },
 ];
-
-// Free call: hours offered, in Tehran time, and weekdays off (0 = Sunday).
-export const CALL_TIMES = ['10:00', '14:00', '17:00', '20:00'];
-export const CALL_DAYS_OFF = [4, 5];

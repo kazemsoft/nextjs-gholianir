@@ -2,30 +2,59 @@
   {
     "title": "Full-stack web products",
     "description": "React and Next.js in front, Node.js and MongoDB behind. From a first MVP to an admin panel your team uses every day.",
-    "doneFor": "NovinCloud, Footab, Bluewaves"
+    "doneFor": "NovinCloud, Footab, Bluewaves",
+    "fa": {
+      "title": "محصولات وب فول‌استک",
+      "description": "React و Next.js در جلو، Node.js و MongoDB در پشت. از اولین MVP تا پنل مدیریتی که تیمتان هر روز با آن کار می‌کند.",
+      "doneFor": "NovinCloud، Footab، Bluewaves"
+    }
   },
   {
     "title": "AI agents and automation",
     "description": "Chat assistants and automated workflows with Dify and n8n, connected to the systems you already run.",
-    "doneFor": "Sharif University, Behinto"
+    "doneFor": "Sharif University, Behinto",
+    "fa": {
+      "title": "عامل‌های هوش مصنوعی و خودکارسازی",
+      "description": "دستیارهای گفت‌وگو و گردش‌کارهای خودکار با Dify و n8n، متصل به سیستم‌هایی که همین حالا دارید.",
+      "doneFor": "دانشگاه شریف، Behinto"
+    }
   },
   {
     "title": "Persian-first interfaces",
     "description": "Right-to-left apps designed in Persian from the start, installable on a phone and usable offline.",
-    "doneFor": "Behinto"
+    "doneFor": "Behinto",
+    "fa": {
+      "title": "رابط کاربری با اولویت فارسی",
+      "description": "اپلیکیشن‌های راست‌به‌چپ که از ابتدا به فارسی طراحی می‌شوند، روی گوشی نصب می‌شوند و آفلاین هم کار می‌کنند.",
+      "doneFor": "Behinto"
+    }
   },
   {
     "title": "WordPress sites and plugins",
     "description": "Company sites in Elementor that your team can edit, plus custom plugins when the standard ones fall short.",
-    "doneFor": "OwlSourcing, Wisdev clients"
+    "doneFor": "OwlSourcing, Wisdev clients",
+    "fa": {
+      "title": "سایت و افزونه وردپرس",
+      "description": "سایت شرکتی با المنتور که تیم خودتان ویرایشش می‌کند، و افزونه اختصاصی وقتی افزونه‌های آماده کافی نیستند.",
+      "doneFor": "OwlSourcing، مشتریان Wisdev"
+    }
   },
   {
     "title": "Leading a dev team",
     "description": "Code review, mentoring and release pipelines for a team that needs an experienced lead for a while.",
-    "doneFor": "Bluewaves, Footab, SternX"
+    "doneFor": "Bluewaves, Footab, SternX",
+    "fa": {
+      "title": "رهبری تیم توسعه",
+      "description": "بازبینی کد، راهنمایی و خط انتشار برای تیمی که مدتی به یک سرپرست باتجربه نیاز دارد.",
+      "doneFor": "Bluewaves، Footab، SternX"
+    }
   },
   {
     "title": "Teaching and workshops",
-    "description": "Web development and practical AI, one to one or for a whole team, using your own project as the exercise."
+    "description": "Web development and practical AI, one to one or for a whole team, using your own project as the exercise.",
+    "fa": {
+      "title": "آموزش و کارگاه",
+      "description": "توسعه وب و هوش مصنوعی کاربردی، خصوصی یا برای کل تیم، با پروژه خودتان به‌عنوان تمرین."
+    }
   }
 ]
