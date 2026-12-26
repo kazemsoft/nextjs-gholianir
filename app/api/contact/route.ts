@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { TEXT } from '../../../i18n';
 
 // Simple in-memory rate limiting (resets on function cold start)
 const submissionTracker: { [key: string]: number[] } = {};
@@ -52,6 +53,7 @@ export async function POST(request: NextRequest) {
     'unknown';
 
   const { kind, ...body } = await request.json();
+  const errors = TEXT[body.lang === 'fa' ? 'fa' : 'en'].errors;
   const isCall = kind === 'call';
   const name = sanitizeInput(String(body.name ?? ''));
   const message = sanitizeInput(String(body.message ?? ''));
@@ -61,21 +63,21 @@ export async function POST(request: NextRequest) {
 
   if (!name || !contact || (!isCall && !message)) {
     return NextResponse.json(
-      { error: isCall ? 'Name and phone number are required' : 'All fields are required' },
+      { error: isCall ? errors.callFields : errors.messageFields },
       { status: 400 }
     );
   }
 
   if (isCall && !validatePhone(contact)) {
     return NextResponse.json(
-      { error: 'Enter a phone number, such as 0912 345 6789 or +971 50 123 4567' },
+      { error: errors.phone },
       { status: 400 }
     );
   }
 
   if (!isCall && !validateContact(contact)) {
     return NextResponse.json(
-      { error: 'Enter an email address or a Telegram username' },
+      { error: errors.contact },
       { status: 400 }
     );
   }
@@ -83,7 +85,7 @@ export async function POST(request: NextRequest) {
   // Checked after validation so a mistyped number does not use up an attempt.
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: 'Too many submissions. Please try again later.' },
+      { error: errors.tooMany },
       { status: 429 }
     );
   }
@@ -94,7 +96,7 @@ export async function POST(request: NextRequest) {
   if (!botToken || !chatId) {
     console.error('Missing Telegram environment variables');
     return NextResponse.json(
-      { error: 'Server configuration error' },
+      { error: errors.failed },
       { status: 500 }
     );
   }
@@ -132,7 +134,7 @@ Message: ${message}`;
   } catch (error) {
     console.error('Error sending to Telegram:', error);
     return NextResponse.json(
-      { error: 'Failed to send message. Please try again.' },
+      { error: errors.failed },
       { status: 500 }
     );
   }

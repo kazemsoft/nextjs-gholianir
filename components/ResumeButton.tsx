@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import { LangProps, TEXT } from '../i18n';
 
-const ResumeButton: React.FC = () => {
+const ResumeButton: React.FC<LangProps> = ({ lang }) => {
+  const t = TEXT[lang].experience;
   const [status, setStatus] = useState<'idle' | 'working' | 'error'>('idle');
 
   const download = async () => {
@@ -25,11 +27,11 @@ const ResumeButton: React.FC = () => {
         disabled={status === 'working'}
         className="min-h-12 rounded-full border-2 border-ink px-6 font-bold hover:bg-tint disabled:opacity-60"
       >
-        {status === 'working' ? 'Preparing PDF…' : 'Download résumé (PDF)'}
+        {status === 'working' ? t.resumeWorking : t.resume}
       </button>
       {status === 'error' && (
         <p role="alert" className="mt-2 text-[15px]">
-          The PDF could not be made. Please try again.
+          {t.resumeError}
         </p>
       )}
     </div>

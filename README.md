@@ -12,6 +12,7 @@ A modern, minimalist portfolio website built with Next.js 15, React 19, TypeScri
 - **Lenses design** - Mobile-first layout built around the round-glasses logo
 - **Next.js App Router** - Server and client components, API routes, optimized images
 - **JSON Content Management** - Easy-to-edit content files for experience, skills, projects, services, the free library and quick answers
+- **English and Persian** - A language switcher, with the Persian site at `/fa` laid out right to left
 - **PDF Resume Generator** - One-click resume download with auto-generated PDF
 - **Free Tools** - Persian text cleaner and Jalali date converter, both running in the browser
 - **Call Requests and Contact** - Both arrive through a Telegram bot
@@ -48,6 +49,8 @@ npm run generate
 - `content/services.json` - Services
 - `content/library.json` - Free tools, tutorials and articles
 - `content/answers.json` - Quick answers
+
+Each item keeps its Persian text in an `fa` object. The rest of the site's text, in both languages, is in `i18n.ts`.
 
 ## Commands
 
@@ -110,13 +113,13 @@ TELEGRAM_CHAT_ID=your_chat_id
 
 ```
 ├── app/                    # Next.js App Router
-│   ├── layout.tsx          # Root layout
-│   ├── page.tsx            # Home page
+│   ├── (en)/               # English pages: home and tools
+│   ├── (fa)/fa/            # Persian pages: home and tools
 │   ├── globals.css         # Global styles
-│   ├── tools/              # Free tool pages
 │   └── api/contact/        # Contact and call request API route
 ├── components/             # React components
 ├── content/                # JSON content files
+├── i18n.ts                 # Site text in English and Persian
 ├── public/                 # Static assets
 ├── scripts/                # Content generation scripts
 ├── utils/                  # Utility functions

@@ -27,10 +27,9 @@ npm run generate:site         # services, library, answers
 
 ### App Router Structure
 
-- `app/layout.tsx` — Root layout (server component), sets up Red Hat Display/Text and Vazirmatn (Persian) via `next/font/google`, metadata, and global CSS
-- `app/page.tsx` — Home page (server component), renders all section components; revalidates daily so the timeline follows today's date
+- `app/(en)/` and `app/(fa)/fa/` — One root layout per language (`lang`, `dir`, fonts, metadata), each with a home page and the tool pages. Both render the same components with a `lang` prop; home pages revalidate daily so the timeline follows today's date
+- `app/fonts.ts`, `app/metadata.ts` — Shared by both layouts
 - `app/globals.css` — Tailwind directives, base styles and shared classes (`band`, `wrap`, `section-title`, `field`)
-- `app/tools/*` — Free tool pages, wrapped in `components/ToolPage.tsx`
 - `app/api/contact/route.ts` — Contact and call-request API route (POST handler)
 
 ### Build-time Content Generation
@@ -39,15 +38,19 @@ Content lives in `content/*.json` files. Node scripts in `scripts/` read these J
 
 **Workflow**: Edit JSON in `content/` → `npm run generate` runs automatically → components import from generated TS files.
 
+### Languages
+
+English is at `/`, Persian at `/fa` (right to left). Interface text for both is in `i18n.ts`; content items keep Persian text in an `fa` object, read with `localize()`. Add new text in both languages. Use logical classes (`ps-`, `start-`, `text-start`), not left/right ones.
+
 ### Layout
 
-`app/page.tsx` renders full-width bands: Navbar and Hero (two lenses joined as glasses), Stats, Services, Projects, Experience (timeline from 2022), Library, Answers, CallRequest, Footer. Skills appear inside each job and in the résumé PDF.
+`components/HomePage.tsx` renders full-width bands: Navbar and Hero (two lenses joined as glasses), Stats, Services, Projects, Experience (timeline from 2022), Library, Answers, CallRequest, Footer. Skills appear inside each job and in the résumé PDF.
 
 ### Components
 
 All in `components/` — one file per section. Interactive components have `'use client'` directive:
-- **Client components**: `Navbar.tsx`, `Hero.tsx`, `Projects.tsx`, `Experience.tsx`, `Library.tsx`, `Answers.tsx`, `CallRequest.tsx`, `ResumeButton.tsx`, `ResumeTemplate.tsx`, `PersianTextTool.tsx`, `JalaliDateTool.tsx`
-- **Server components**: `Stats.tsx`, `Services.tsx`, `Footer.tsx`, `ToolPage.tsx`
+- **Client components**: `Navbar.tsx`, `LanguageSwitcher.tsx`, `Hero.tsx`, `Projects.tsx`, `Experience.tsx`, `Library.tsx`, `Answers.tsx`, `CallRequest.tsx`, `ResumeButton.tsx`, `ResumeTemplate.tsx`, `PersianTextTool.tsx`, `JalaliDateTool.tsx`
+- **Server components**: `HomePage.tsx`, `Stats.tsx`, `Services.tsx`, `Footer.tsx`, `ToolPage.tsx`
 
 ### API
 
