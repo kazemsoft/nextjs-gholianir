@@ -29,6 +29,18 @@ function validateContact(contact: string): boolean {
   return emailRegex.test(contact) || telegramRegex.test(contact);
 }
 
+// Visitors may type Persian or Arabic digits.
+function normalizePhone(phone: string): string {
+  return phone
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+    .replace(/[\s().-]/g, '');
+}
+
+function validatePhone(phone: string): boolean {
+  return /^\+?[0-9]{7,15}$/.test(phone);
+}
+
 function sanitizeInput(input: string): string {
   return input.trim().slice(0, 1000);
 }
@@ -39,33 +51,42 @@ export async function POST(request: NextRequest) {
     request.headers.get('x-real-ip') ||
     'unknown';
 
-  if (isRateLimited(ip)) {
-    return NextResponse.json(
-      { error: 'Too many submissions. Please try again later.' },
-      { status: 429 }
-    );
-  }
+  const { kind, ...body } = await request.json();
+  const isCall = kind === 'call';
+  const name = sanitizeInput(String(body.name ?? ''));
+  const message = sanitizeInput(String(body.message ?? ''));
+  const contact = isCall
+    ? normalizePhone(sanitizeInput(String(body.phone ?? '')))
+    : sanitizeInput(String(body.email ?? ''));
 
-  const { name, email, message, slot } = await request.json();
-
-  if (!name || !email || !message) {
+  if (!name || !contact || (!isCall && !message)) {
     return NextResponse.json(
-      { error: 'All fields are required' },
+      { error: isCall ? 'Name and phone number are required' : 'All fields are required' },
       { status: 400 }
     );
   }
 
-  if (!validateContact(String(email).trim())) {
+  if (isCall && !validatePhone(contact)) {
+    return NextResponse.json(
+      { error: 'Enter a phone number, such as 0912 345 6789 or +971 50 123 4567' },
+      { status: 400 }
+    );
+  }
+
+  if (!isCall && !validateContact(contact)) {
     return NextResponse.json(
       { error: 'Enter an email address or a Telegram username' },
       { status: 400 }
     );
   }
 
-  const sanitizedName = sanitizeInput(name);
-  const sanitizedEmail = sanitizeInput(email);
-  const sanitizedMessage = sanitizeInput(message);
-  const sanitizedSlot = typeof slot === 'string' ? sanitizeInput(slot).slice(0, 100) : '';
+  // Checked after validation so a mistyped number does not use up an attempt.
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: 'Too many submissions. Please try again later.' },
+      { status: 429 }
+    );
+  }
 
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -78,9 +99,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const telegramMessage = `New Contact: ${sanitizedName}
-Email or Telegram: ${sanitizedEmail}${sanitizedSlot ? `\nCall requested: ${sanitizedSlot}` : ''}
-Message: ${sanitizedMessage}`;
+  const telegramMessage = isCall
+    ? `Call request: ${name}
+Phone: ${contact}${message ? `\nAbout: ${message}` : ''}`
+    : `New message: ${name}
+Email or Telegram: ${contact}
+Message: ${message}`;
 
   try {
     const response = await fetch(

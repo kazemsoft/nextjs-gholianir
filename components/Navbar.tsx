@@ -29,10 +29,10 @@ const Navbar: React.FC = () => {
 
       <div className="flex items-center gap-2">
         <a
-          href="/#book"
+          href="/#call"
           className="hidden min-h-11 items-center rounded-full bg-peach px-6 font-bold text-ink hover:bg-peach-light sm:flex"
         >
-          Book a free call
+          Request a call
         </a>
         <button
           type="button"
@@ -48,7 +48,7 @@ const Navbar: React.FC = () => {
 
       {isOpen && (
         <div id="mobile-menu" className="absolute inset-x-0 top-full z-20 mt-3 rounded-3xl bg-white p-4 text-ink lg:hidden">
-          {[...LINKS, { name: 'Book a free call', href: '/#book' }].map((link) => (
+          {[...LINKS, { name: 'Request a call', href: '/#call' }].map((link) => (
             <a
               key={link.href}
               href={link.href}

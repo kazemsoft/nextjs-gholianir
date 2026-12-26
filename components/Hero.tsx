@@ -16,7 +16,7 @@ const VIEWS = [
     title: 'I teach people to build with AI',
     text: 'Web development and practical AI, for one person or a whole team, on a project you care about.',
     link: 'Ask about lessons',
-    href: '#book',
+    href: '#call',
   },
   {
     label: 'I share',

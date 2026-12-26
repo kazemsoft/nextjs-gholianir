@@ -6,7 +6,7 @@ import Projects from '../components/Projects';
 import Experience from '../components/Experience';
 import Library from '../components/Library';
 import Answers from '../components/Answers';
-import Booking from '../components/Booking';
+import CallRequest from '../components/CallRequest';
 import Footer from '../components/Footer';
 
 // Rebuild once a day so the experience timeline keeps up with today's date.
@@ -26,7 +26,7 @@ export default function Home() {
         <Experience today={new Date().toISOString()} />
         <Library />
         <Answers />
-        <Booking />
+        <CallRequest />
       </main>
       <Footer />
     </>

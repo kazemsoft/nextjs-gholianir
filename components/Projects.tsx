@@ -54,7 +54,7 @@ const Projects: React.FC = () => {
             </article>
           ))}
           <article>
-            <a href="#book" className={`${LENS_LINK} border-dashed hover:bg-white`}>
+            <a href="#call" className={`${LENS_LINK} border-dashed hover:bg-white`}>
               Your project
               <br />
               goes here

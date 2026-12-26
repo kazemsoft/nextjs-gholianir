@@ -14,7 +14,7 @@ A modern, minimalist portfolio website built with Next.js 15, React 19, TypeScri
 - **JSON Content Management** - Easy-to-edit content files for experience, skills, projects, services, the free library and quick answers
 - **PDF Resume Generator** - One-click resume download with auto-generated PDF
 - **Free Tools** - Persian text cleaner and Jalali date converter, both running in the browser
-- **Call Booking and Contact** - Requests arrive through a Telegram bot
+- **Call Requests and Contact** - Both arrive through a Telegram bot
 - **Docker Ready** - Dockerfile and docker-compose for self-hosted deployment
 
 ## Quick Start
@@ -48,8 +48,6 @@ npm run generate
 - `content/services.json` - Services
 - `content/library.json` - Free tools, tutorials and articles
 - `content/answers.json` - Quick answers
-
-The hours and weekdays offered for calls are `CALL_TIMES` and `CALL_DAYS_OFF` in `constants.ts`.
 
 ## Commands
 
@@ -116,7 +114,7 @@ TELEGRAM_CHAT_ID=your_chat_id
 │   ├── page.tsx            # Home page
 │   ├── globals.css         # Global styles
 │   ├── tools/              # Free tool pages
-│   └── api/contact/        # Contact and booking API route
+│   └── api/contact/        # Contact and call request API route
 ├── components/             # React components
 ├── content/                # JSON content files
 ├── public/                 # Static assets

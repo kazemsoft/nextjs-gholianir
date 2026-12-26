@@ -50,7 +50,7 @@ const Library: React.FC = () => {
           {items.length === 0 && (
             <p className="border-t-2 border-ink py-4">
               {tab.empty}{' '}
-              <a href="#book" className="font-bold underline underline-offset-4">
+              <a href="#call" className="font-bold underline underline-offset-4">
                 Tell me what you’d like to learn
               </a>
               .

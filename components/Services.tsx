@@ -13,7 +13,7 @@ const Services: React.FC = () => (
             {service.doneFor ? (
               <p className="font-medium text-suit">Done for {service.doneFor}</p>
             ) : (
-              <a href="#book" className="font-bold text-suit underline underline-offset-4 hover:text-ink">
+              <a href="#call" className="font-bold text-suit underline underline-offset-4 hover:text-ink">
                 Ask about it
               </a>
             )}

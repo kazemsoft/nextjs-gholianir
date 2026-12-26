@@ -31,7 +31,7 @@ npm run generate:site         # services, library, answers
 - `app/page.tsx` — Home page (server component), renders all section components; revalidates daily so the timeline follows today's date
 - `app/globals.css` — Tailwind directives, base styles and shared classes (`band`, `wrap`, `section-title`, `field`)
 - `app/tools/*` — Free tool pages, wrapped in `components/ToolPage.tsx`
-- `app/api/contact/route.ts` — Contact and call-booking API route (POST handler)
+- `app/api/contact/route.ts` — Contact and call-request API route (POST handler)
 
 ### Build-time Content Generation
 
@@ -41,17 +41,17 @@ Content lives in `content/*.json` files. Node scripts in `scripts/` read these J
 
 ### Layout
 
-`app/page.tsx` renders full-width bands: Navbar and Hero (two lenses joined as glasses), Stats, Services, Projects, Experience (timeline from 2022), Library, Answers, Booking, Footer. Skills appear inside each job and in the résumé PDF.
+`app/page.tsx` renders full-width bands: Navbar and Hero (two lenses joined as glasses), Stats, Services, Projects, Experience (timeline from 2022), Library, Answers, CallRequest, Footer. Skills appear inside each job and in the résumé PDF.
 
 ### Components
 
 All in `components/` — one file per section. Interactive components have `'use client'` directive:
-- **Client components**: `Navbar.tsx`, `Hero.tsx`, `Projects.tsx`, `Experience.tsx`, `Library.tsx`, `Answers.tsx`, `Booking.tsx`, `ResumeButton.tsx`, `ResumeTemplate.tsx`, `PersianTextTool.tsx`, `JalaliDateTool.tsx`
+- **Client components**: `Navbar.tsx`, `Hero.tsx`, `Projects.tsx`, `Experience.tsx`, `Library.tsx`, `Answers.tsx`, `CallRequest.tsx`, `ResumeButton.tsx`, `ResumeTemplate.tsx`, `PersianTextTool.tsx`, `JalaliDateTool.tsx`
 - **Server components**: `Stats.tsx`, `Services.tsx`, `Footer.tsx`, `ToolPage.tsx`
 
 ### API
 
-`app/api/contact/route.ts` is a Next.js API route. It sends messages and call requests (optional `slot` field) to Telegram via bot API. The `email` field accepts an email address or a Telegram username. Requires `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` environment variables.
+`app/api/contact/route.ts` is a Next.js API route. It sends call requests (`kind: "call"`, with `phone`) and messages (with `email`, which accepts an email address or a Telegram username) to Telegram via bot API. Requires `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` environment variables.
 
 ### Styling
 

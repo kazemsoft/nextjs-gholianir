@@ -8,7 +8,7 @@ const persian = Vazirmatn({ subsets: ['arabic'], variable: '--font-persian', pre
 
 const title = 'M.K. Qoliyan | Full-stack developer and AI specialist';
 const description =
-  'M.K. Qoliyan builds web products and AI tools, teaches developers, and shares free tools. Book a free 20-minute call.';
+  'M.K. Qoliyan builds web products and AI tools, teaches developers, and shares free tools. Request a free call.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://gholian.ir'),
