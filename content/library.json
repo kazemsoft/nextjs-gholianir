@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "tool",
+    "title": "Persian text cleaner",
+    "description": "Fixes Arabic letters, digits and half-spaces",
+    "link": "/tools/persian-text"
+  },
+  {
+    "kind": "tool",
+    "title": "Jalali date converter",
+    "description": "Persian and Gregorian dates, both ways",
+    "link": "/tools/jalali-date"
+  }
+]

@@ -20,45 +20,45 @@ Individual content generators:
 npm run generate:experiences
 npm run generate:skills
 npm run generate:projects
+npm run generate:site         # services, library, answers
 ```
 
 ## Architecture
 
 ### App Router Structure
 
-- `app/layout.tsx` — Root layout (server component), sets up Inter font via `next/font/google`, metadata, and global CSS
-- `app/page.tsx` — Home page (server component), renders two-column layout with all section components
-- `app/globals.css` — Tailwind directives + custom scrollbar styles
-- `app/api/contact/route.ts` — Contact form API route (POST handler)
+- `app/layout.tsx` — Root layout (server component), sets up Red Hat Display/Text and Vazirmatn (Persian) via `next/font/google`, metadata, and global CSS
+- `app/page.tsx` — Home page (server component), renders all section components; revalidates daily so the timeline follows today's date
+- `app/globals.css` — Tailwind directives, base styles and shared classes (`band`, `wrap`, `section-title`, `field`)
+- `app/tools/*` — Free tool pages, wrapped in `components/ToolPage.tsx`
+- `app/api/contact/route.ts` — Contact and call-booking API route (POST handler)
 
 ### Build-time Content Generation
 
-Content lives in `content/*.json` files. Node scripts in `scripts/` read these JSON files and generate TypeScript modules (`generated-experiences.ts`, `generated-skills.ts`, `generated-projects.ts`) at the project root. These generated files are gitignored. The `dev` and `build` scripts auto-run generation before starting.
+Content lives in `content/*.json` files. Node scripts in `scripts/` read these JSON files and generate TypeScript modules (`generated-experiences.ts`, `generated-skills.ts`, `generated-projects.ts`, `generated-site-content.ts`) at the project root. These generated files are gitignored. The `dev` and `build` scripts auto-run generation before starting.
 
 **Workflow**: Edit JSON in `content/` → `npm run generate` runs automatically → components import from generated TS files.
 
 ### Layout
 
-`app/page.tsx` renders a two-column responsive layout:
-- **Left (3/5 on desktop)**: Scrollable content — Navbar, Hero, Experience, Skills, Projects, Education, Contact, Footer
-- **Right (2/5 on desktop)**: Sticky portrait image using `next/image`, shown first on mobile
+`app/page.tsx` renders full-width bands: Navbar and Hero (two lenses joined as glasses), Stats, Services, Projects, Experience (timeline from 2022), Library, Answers, Booking, Footer. Skills appear inside each job and in the résumé PDF.
 
 ### Components
 
 All in `components/` — one file per section. Interactive components have `'use client'` directive:
-- **Client components**: `Navbar.tsx`, `Hero.tsx`, `Experience.tsx`, `Contact.tsx`, `ResumeTemplate.tsx`
-- **Server components**: `Skills.tsx`, `Projects.tsx`, `Education.tsx`, `Footer.tsx`
+- **Client components**: `Navbar.tsx`, `Hero.tsx`, `Projects.tsx`, `Experience.tsx`, `Library.tsx`, `Answers.tsx`, `Booking.tsx`, `ResumeButton.tsx`, `ResumeTemplate.tsx`, `PersianTextTool.tsx`, `JalaliDateTool.tsx`
+- **Server components**: `Stats.tsx`, `Services.tsx`, `Footer.tsx`, `ToolPage.tsx`
 
 ### API
 
-`app/api/contact/route.ts` is a Next.js API route. It sends contact form submissions to Telegram via bot API. Requires `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` environment variables.
+`app/api/contact/route.ts` is a Next.js API route. It sends messages and call requests (optional `slot` field) to Telegram via bot API. The `email` field accepts an email address or a Telegram username. Requires `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` environment variables.
 
 ### Styling
 
 Tailwind CSS via PostCSS (build-time), configured in `tailwind.config.ts`:
-- Colors: primary `#000000`, secondary `#333333`, graytext `#666666`
-- Font: Inter via `next/font/google`
-- Theme: minimalist black & white with grayscale images
+- Colors: `suit` blue `#2340b8`, `ink` `#10131c`, `tint` `#dfe6ff`, `peach` `#ffc49b`, plus `periwinkle` and `copper`
+- Fonts: `font-display` (Red Hat Display) for headings, `font-sans` (Red Hat Text) for text
+- Theme: round lenses taken from the glasses logo
 
 ### PDF Generation
 
@@ -70,7 +70,7 @@ Tailwind CSS via PostCSS (build-time), configured in `tailwind.config.ts`:
 
 ### Type Definitions
 
-`types.ts` contains shared interfaces: `ExperienceItem`, `SkillItem`, `ProjectItem`, `EducationItem`.
+`types.ts` contains shared interfaces: `ExperienceItem`, `SkillItem`, `ProjectItem`, `EducationItem`, `ServiceItem`, `LibraryItem`, `AnswerItem`.
 
 ### Icons
 

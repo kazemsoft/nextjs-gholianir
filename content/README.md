@@ -4,9 +4,12 @@ This directory contains JSON files for managing your portfolio content.
 
 ## Files
 
-- **experiences.json** - Work experience entries
+- **experiences.json** - Work experience entries (dates must look like `Mar 2024 - Present`)
 - **skills.json** - Technical skills list
 - **projects.json** - Portfolio projects
+- **services.json** - What you offer
+- **library.json** - Free tools, tutorials and articles
+- **answers.json** - Quick answers
 
 ## Structure
 
@@ -68,7 +71,9 @@ This directory contains JSON files for managing your portfolio content.
     "id": "1",
     "title": "Project Name",
     "description": "Project description",
-    "link": "https://project-url.com"
+    "link": "https://project-url.com",
+    "tags": ["Next.js"],
+    "art": "cloud"
   }
 ]
 ```
@@ -77,9 +82,38 @@ This directory contains JSON files for managing your portfolio content.
 - `id` - Unique identifier (string)
 - `title` - Project name
 - `description` - Brief description
-- `link` - URL to live project (optional, use "#" for placeholder)
+- `link` - URL to live project (optional)
+- `tags` - Filter buttons the project appears under
+- `art` - Drawing in the lens: `cloud`, `health`, `shield`, `browser` or `ship` (optional; without it the title is shown)
 
 **Order:** Projects appear in the order listed in the array.
+
+### services.json
+
+- `title`, `description`
+- `doneFor` - Clients or employers (optional; without it the card links to the form)
+
+### library.json
+
+```json
+[
+  {
+    "kind": "article",
+    "title": "Article title",
+    "description": "One line about it",
+    "link": "https://example.com/article",
+    "meta": "8 min"
+  }
+]
+```
+
+- `kind` - `tool`, `tutorial` or `article`; decides the tab
+- `link` - A page on this site or a full URL
+- `meta` - Short note on the right, such as a reading time (optional)
+
+### answers.json
+
+- `question`, `answer`
 
 ## Editing Content
 
@@ -124,7 +158,8 @@ This directory contains JSON files for managing your portfolio content.
      "id": "5",
      "title": "New Project",
      "description": "Description here",
-     "link": "https://example.com"
+     "link": "https://example.com",
+     "tags": ["React"]
    }
    ```
 3. Save and run `npm run dev`
@@ -139,6 +174,7 @@ npm run generate
 npm run generate:experiences
 npm run generate:skills
 npm run generate:projects
+npm run generate:site        # services, library, answers
 
 # Development (auto-generates)
 npm run dev

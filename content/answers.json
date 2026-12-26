@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Have you worked with AI in production?",
+    "answer": "Yes. I built an AI platform for research automation at Sharif University with Dify and n8n, and I work on Behinto, a healthcare app with an AI chat."
+  },
+  {
+    "question": "Can you lead my team?",
+    "answer": "I’ve been team lead at Bluewaves, Footab and SternX. At Bluewaves the team had five engineers, and I set up code review and the release pipeline."
+  },
+  {
+    "question": "Do you build in Persian?",
+    "answer": "Yes. Behinto is designed in Persian first, right to left, and runs as an installable app that works offline."
+  },
+  {
+    "question": "What does the first call cost?",
+    "answer": "Nothing. It’s a 20-minute call. Pick a day and time below and I’ll confirm it."
+  }
+]

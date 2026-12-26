@@ -9,11 +9,12 @@ A modern, minimalist portfolio website built with Next.js 15, React 19, TypeScri
 
 ## Features
 
-- **Responsive Design** - Mobile-first, two-column layout with sticky image section
+- **Lenses design** - Mobile-first layout built around the round-glasses logo
 - **Next.js App Router** - Server and client components, API routes, optimized images
-- **JSON Content Management** - Easy-to-edit content files for experiences, skills, and projects
+- **JSON Content Management** - Easy-to-edit content files for experience, skills, projects, services, the free library and quick answers
 - **PDF Resume Generator** - One-click resume download with auto-generated PDF
-- **Contact Form** - Telegram bot integration for instant notifications
+- **Free Tools** - Persian text cleaner and Jalali date converter, both running in the browser
+- **Call Booking and Contact** - Requests arrive through a Telegram bot
 - **Docker Ready** - Dockerfile and docker-compose for self-hosted deployment
 
 ## Quick Start
@@ -44,6 +45,11 @@ npm run generate
 - `content/experiences.json` - Work experience entries
 - `content/skills.json` - Technical skills
 - `content/projects.json` - Project showcase
+- `content/services.json` - Services
+- `content/library.json` - Free tools, tutorials and articles
+- `content/answers.json` - Quick answers
+
+The hours and weekdays offered for calls are `CALL_TIMES` and `CALL_DAYS_OFF` in `constants.ts`.
 
 ## Commands
 
@@ -98,7 +104,7 @@ TELEGRAM_CHAT_ID=your_chat_id
 
 ## Customization
 
-- **Colors**: Edit `tailwind.config.ts` (primary, secondary, graytext)
+- **Colors**: Edit `tailwind.config.ts` (ink, suit, tint, periwinkle, peach, copper)
 - **Profile Image**: Replace `public/portraite.jpg`
 - **Components**: Edit files in `components/`
 
@@ -109,7 +115,8 @@ TELEGRAM_CHAT_ID=your_chat_id
 │   ├── layout.tsx          # Root layout
 │   ├── page.tsx            # Home page
 │   ├── globals.css         # Global styles
-│   └── api/contact/        # Contact API route
+│   ├── tools/              # Free tool pages
+│   └── api/contact/        # Contact and booking API route
 ├── components/             # React components
 ├── content/                # JSON content files
 ├── public/                 # Static assets

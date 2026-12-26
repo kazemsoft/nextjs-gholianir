@@ -23,6 +23,7 @@ next-env.d.ts
 generated-experiences.ts
 generated-skills.ts
 generated-projects.ts
+generated-site-content.ts
 
 # Editor directories and files
 .vscode/*
